@@ -35,7 +35,7 @@ a:hover{text-decoration:underline}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:62px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:16px}
 .brand:hover{text-decoration:none}
-.brand img{border-radius:50%;border:1px solid var(--line)}
+.brand img{border-radius:9px;border:1px solid var(--line)}
 .links{display:flex;gap:22px;font-size:14.5px}
 .links a{color:var(--ink-2)}
 .links a:hover{color:var(--blue);text-decoration:none}
