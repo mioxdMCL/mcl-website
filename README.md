@@ -2,7 +2,7 @@
 
 Mio Craft Launcher（MCL）的官方网站，纯静态页面，由 GitHub Pages 托管。
 
-- 线上地址：https://mioxdmcl.github.io/mcl-website/
+- 线上地址：https://miomcl.xyz/
 - 启动器仓库：https://github.com/mioxdMCL/MCL
 
 ## 结构
