@@ -283,16 +283,46 @@
 </footer>
 
 
-<!-- 音乐播放器（当前使用官方测试音源，上线前需替换为自有授权接口） -->
-<xf-music-player
-  language="zh"
-  theme="xf-sky-theme"
-  mode="cloud"
-  api-url="https://music.api.xfyun.club/api/v1/music/top?platform=qq&topId=26"
-  is-auto-popup="false"
-  is-auto-playlist="false"
-></xf-music-player>
+<!-- 音乐播放器：歌单在 assets/playlist.json 里维护，页面不用改 -->
+<div id="player-root"></div>
 <script defer src="https://player.xfyun.club/js/music-player/music-player.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var XF = window.XfMusicPlayer;
+  var root = document.getElementById('player-root');
+  if (!XF || !XF.MusicPlayer || !root) return;
+  fetch('assets/playlist.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (list) {
+      if (!list || !list.length) return;
+      new XF.MusicPlayer({
+        tagName: 'xf-site-player',
+        language: 'zh',
+        isMonitoring: false,
+        mountElement: root,
+        attributes: {
+          theme: 'xf-sky-theme',
+          mode: 'local',
+          environment: 'production',
+          playerWidth: '324px',
+          bottom: '24px',
+          songListHeight: '350px',
+          visibleSongListCount: 5,
+          rememberPlayback: true,
+          memoryKey: 'mcl-site-player',
+          autoplay: false,
+          playMode: 'order',
+          volume: 0.7,
+          isAutoPopup: false,
+          isAutoPlaylist: false,
+          colorfulLyric: false,
+          playlist: list
+        }
+      });
+    })
+    .catch(function () {});
+});
+</script>
 
 </body>
 </html>
